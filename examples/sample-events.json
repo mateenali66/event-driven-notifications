@@ -1,0 +1,70 @@
+{
+  "email": {
+    "id": "notif-001",
+    "channel": "email",
+    "recipient": "user@example.com",
+    "subject": "Your order has shipped!",
+    "body": "Your order #12345 has been shipped and will arrive in 2-3 business days.",
+    "htmlBody": "<h1>Your order has shipped!</h1><p>Your order #12345 has been shipped and will arrive in 2-3 business days.</p>",
+    "metadata": {
+      "orderId": "12345",
+      "userId": "user-789"
+    },
+    "createdAt": "2024-12-12T10:00:00Z"
+  },
+  "sms": {
+    "id": "notif-002",
+    "channel": "sms",
+    "recipient": "+14155551234",
+    "body": "Your verification code is 123456. It expires in 10 minutes.",
+    "metadata": {
+      "type": "verification",
+      "userId": "user-789"
+    },
+    "createdAt": "2024-12-12T10:00:00Z"
+  },
+  "webhook": {
+    "id": "notif-003",
+    "channel": "webhook",
+    "recipient": "https://api.example.com/webhooks/notifications",
+    "body": "New user signed up",
+    "subject": "user.signup",
+    "headers": {
+      "X-Webhook-Secret": "your-secret-here"
+    },
+    "metadata": {
+      "userId": "user-789",
+      "email": "newuser@example.com"
+    },
+    "createdAt": "2024-12-12T10:00:00Z"
+  },
+  "slack": {
+    "id": "notif-004",
+    "channel": "slack",
+    "recipient": "YOUR_SLACK_WEBHOOK_URL_HERE",
+    "body": "New deployment completed successfully",
+    "blocks": [
+      {
+        "type": "header",
+        "text": {
+          "type": "plain_text",
+          "text": "Deployment Complete"
+        }
+      },
+      {
+        "type": "section",
+        "fields": [
+          {
+            "type": "mrkdwn",
+            "text": "*Environment:*\nproduction"
+          },
+          {
+            "type": "mrkdwn",
+            "text": "*Version:*\nv1.2.3"
+          }
+        ]
+      }
+    ],
+    "createdAt": "2024-12-12T10:00:00Z"
+  }
+}
